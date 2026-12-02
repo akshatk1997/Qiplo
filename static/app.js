@@ -477,6 +477,7 @@ function renderSourceMeta(customDataset) {
     const elFunnelHealthy = document.getElementById('funnelValHealthy');
     if (elFunnelHealthy) elFunnelHealthy.textContent = lowRisk > 999 ? (lowRisk / 1000).toFixed(1) + 'k' : lowRisk;
 
+    const safeDropoff = total > 0 ? dropoffRate : 0;
     const elTooltipVal = document.getElementById('tooltipVal');
     if (elTooltipVal) elTooltipVal.textContent = lowRisk > 999 ? (lowRisk / 1000).toFixed(1) + 'k' : lowRisk;
 
@@ -484,7 +485,40 @@ function renderSourceMeta(customDataset) {
     if (elTooltipRet) elTooltipRet.textContent = retentionRate + '%';
 
     const elTooltipDrop = document.getElementById('tooltipDropoffPct');
-    if (elTooltipDrop) elTooltipDrop.textContent = '-' + dropoffRate + '%';
+    if (elTooltipDrop) elTooltipDrop.textContent = (safeDropoff > 0 ? '-' : '') + safeDropoff + '%';
+
+    // Store live per-stage metrics for interactive hover/touch on all 5 pipeline bars
+    window._qiploFunnelStages = {
+        'stage-1': { count: total, retention: total > 0 ? retentionRate : 0, dropoff: safeDropoff },
+        'stage-2': { count: monitoredCount, retention: total > 0 ? Math.round((monitoredCount / total) * 100) : 0, dropoff: total > 0 ? Math.max(0, 100 - Math.round((monitoredCount / total) * 100)) : 0 },
+        'stage-3': { count: lowRisk, retention: total > 0 ? retentionRate : 0, dropoff: safeDropoff },
+        'stage-4': { count: elevatedCount, retention: total > 0 ? Math.max(0, 100 - Math.round((elevatedCount / total) * 100)) : 0, dropoff: total > 0 ? Math.round((elevatedCount / total) * 100) : 0 },
+        'stage-5': { count: criticalCount, retention: total > 0 ? Math.max(0, 100 - Math.round((criticalCount / total) * 100)) : 0, dropoff: total > 0 ? Math.round((criticalCount / total) * 100) : 0 }
+    };
+    if (!window._qiploFunnelBound) {
+        window._qiploFunnelBound = true;
+        document.querySelectorAll('.saasFunnelStage').forEach(stageEl => {
+            const activateStage = () => {
+                const stages = window._qiploFunnelStages || {};
+                const stageKey = Array.from(stageEl.classList).find(c => c.startsWith('stage-') && c !== 'stage-featured');
+                const info = stages[stageKey];
+                const barEl = stageEl.querySelector('.funnelBar');
+                const tooltipEl = document.querySelector('.funnelTooltip');
+                if (info && tooltipEl && barEl) {
+                    if (!barEl.contains(tooltipEl)) barEl.appendChild(tooltipEl);
+                    const vEl = document.getElementById('tooltipVal');
+                    const rEl = document.getElementById('tooltipRetentionPct');
+                    const dEl = document.getElementById('tooltipDropoffPct');
+                    if (vEl) vEl.textContent = info.count > 999 ? (info.count / 1000).toFixed(1) + 'k' : info.count;
+                    if (rEl) rEl.textContent = info.retention + '%';
+                    if (dEl) dEl.textContent = (info.dropoff > 0 ? '-' : '') + info.dropoff + '%';
+                }
+            };
+            stageEl.addEventListener('mouseenter', activateStage);
+            stageEl.addEventListener('touchstart', activateStage, { passive: true });
+            stageEl.addEventListener('click', activateStage);
+        });
+    }
 
     const elFunnelElevated = document.getElementById('funnelValElevated');
     if (elFunnelElevated) elFunnelElevated.textContent = elevatedCount > 999 ? (elevatedCount / 1000).toFixed(1) + 'k' : elevatedCount;
@@ -4961,6 +4995,20 @@ async function generatePresentationDeck(shuffle = false) {
     const nextBtn = document.getElementById('nextSlideBtn');
     const fullscreenBtn = document.getElementById('fullscreenPresBtn');
     const downloadBtn = document.getElementById('downloadPresBtn');
+
+    // Enforce dataset requirement: no output without an active dataset
+    if (!predictionData || predictionData.length === 0) {
+        if (status) status.textContent = 'No dataset provided. Please upload a dataset first to generate a presentation.';
+        if (viewport) {
+            viewport.innerHTML = '';
+            viewport.classList.add('hidden');
+        }
+        ['prevSlideBtn', 'nextSlideBtn', 'fullscreenPresBtn', 'downloadPresBtn', 'downloadPresPptxBtn', 'printPresBtn', 'presVisualThemeControls', 'slideSorterTimeline', 'gammaCardInspector', 'slideEditorPanel'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        });
+        return;
+    }
 
     genBtn.disabled = true;
     genBtn.textContent = 'Generating...';

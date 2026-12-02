@@ -6416,10 +6416,10 @@ function exportEvidenceCSV() {{
             "top_segments": top_segments,
         }
         
-        # Enforce strict requirement: No default presentation deck generation without user data or prompt
-        if total_cust == 0 and not custom_prompt:
+        # Enforce strict requirement: Presentation decks require an active dataset
+        if total_cust == 0:
             return jsonify({
-                "error": "No data provided or inserted. Presentation decks cannot be generated without dataset data or prompt requirements. Please upload a dataset or provide a prompt requirement.",
+                "error": "No dataset provided. Please upload a dataset first to generate a presentation.",
                 "slides": [],
                 "has_data": False
             }), 400
