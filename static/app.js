@@ -565,6 +565,8 @@ function renderSourceMeta(customDataset) {
         elGrowthBadge.innerHTML = `<i data-lucide="triangle" class="lucide-icon icon-up"></i> ${growthPct}`;
     }
 
+    initOverviewInteractiveCharts(total, highRisk, retentionRate);
+
     const elTierCritVal = document.getElementById('tierCriticalVal');
     if (elTierCritVal) elTierCritVal.textContent = `${sym}${Math.round(criticalArr * rate).toLocaleString()}`;
     const elTierCritBar = document.getElementById('tierCriticalBar');
@@ -9259,3 +9261,108 @@ window.scrollToElement = function(elementId) {
         setTimeout(() => el.style.outline = 'none', 1600);
     }
 };
+
+
+/* ==============================================================================
+   INTERACTIVE TOUCH & HOVER HANDLERS FOR OVERVIEW CHARTS & BARS
+   ============================================================================== */
+function initOverviewInteractiveCharts(total, highRisk, retentionRate) {
+    // 1. Retention Stepped Area Chart (Jan - Jun)
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+    const baseRet = total > 0 ? retentionRate : 0;
+    const offsets = [-6, -8, 2, -2, -9, 0];
+    const xCoords = [20, 60, 100, 140, 180, 215];
+    const yCoords = [80, 90, 60, 48, 78, 74];
+
+    window._qiploRetentionPoints = months.map((m, idx) => ({
+        month: m,
+        pct: total > 0 ? Math.max(5, Math.min(99, baseRet + offsets[idx])) : 0,
+        cx: xCoords[idx],
+        cy: yCoords[idx]
+    }));
+
+    const svgChart = document.getElementById('retentionSvgChart');
+    const pinBadge = document.getElementById('retentionPinBadge');
+    const pinDot = document.getElementById('retentionPinDot');
+    const xAxisSpans = document.querySelectorAll('.retentionXAxis span');
+
+    const selectRetentionMonth = (idx) => {
+        const pts = window._qiploRetentionPoints;
+        if (!pts || !pts[idx]) return;
+        const pt = pts[idx];
+        if (pinBadge) pinBadge.textContent = `${pt.month}: ${pt.pct}%`;
+        if (pinDot) {
+            pinDot.setAttribute('cx', pt.cx);
+            pinDot.setAttribute('cy', pt.cy);
+        }
+        xAxisSpans.forEach((sp, i) => {
+            sp.style.color = i === idx ? 'var(--accent)' : '';
+            sp.style.fontWeight = i === idx ? '800' : '';
+        });
+    };
+
+    if (svgChart && !svgChart._qiploBound) {
+        svgChart._qiploBound = true;
+        const handleSvgPointer = (clientX) => {
+            const rect = svgChart.getBoundingClientRect();
+            if (!rect.width) return;
+            const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+            const idx = Math.min(5, Math.floor(relX * 6));
+            selectRetentionMonth(idx);
+        };
+        svgChart.addEventListener('mousemove', (e) => handleSvgPointer(e.clientX));
+        svgChart.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches[0]) handleSvgPointer(e.touches[0].clientX);
+        }, { passive: true });
+        svgChart.addEventListener('click', (e) => handleSvgPointer(e.clientX));
+    }
+
+    xAxisSpans.forEach((sp, idx) => {
+        if (!sp._qiploBound) {
+            sp._qiploBound = true;
+            sp.style.cursor = 'pointer';
+            sp.addEventListener('mouseenter', () => selectRetentionMonth(idx));
+            sp.addEventListener('touchstart', () => selectRetentionMonth(idx), { passive: true });
+            sp.addEventListener('click', () => selectRetentionMonth(idx));
+        }
+    });
+
+    // 2. Dot Matrix Spark Cards (Model Inferences & High-Risk Customers)
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const infWeights = [0.75, 0.88, 1.15, 0.95, 1.05, 0.62, 0.70];
+    const custWeights = [0.80, 0.92, 1.05, 1.22, 0.98, 0.68, 0.74];
+
+    window._qiploSparkStats = {
+        inferences: days.map((d, i) => ({
+            day: d,
+            val: total > 0 ? Math.round((total * 12 / 7) * infWeights[i]) : 0
+        })),
+        customers: days.map((d, i) => ({
+            day: d,
+            val: total > 0 ? Math.max(0, Math.round((highRisk / 7) * custWeights[i])) : 0
+        }))
+    };
+
+    document.querySelectorAll('.saasSparkCard').forEach((card, cardIdx) => {
+        const isInf = cardIdx === 0;
+        const badge = card.querySelector('.sparkPillBadge');
+        const cols = card.querySelectorAll('.dotMatrixGrid .dotCol');
+        cols.forEach((col, dayIdx) => {
+            if (!col._qiploBound) {
+                col._qiploBound = true;
+                col.style.cursor = 'pointer';
+                const activateDay = () => {
+                    const list = isInf ? window._qiploSparkStats.inferences : window._qiploSparkStats.customers;
+                    const item = list && list[dayIdx];
+                    if (item && badge) {
+                        const fmt = item.val > 999 ? (item.val / 1000).toFixed(1) + 'k' : item.val;
+                        badge.textContent = `${item.day}: ${fmt}`;
+                    }
+                };
+                col.addEventListener('mouseenter', activateDay);
+                col.addEventListener('touchstart', activateDay, { passive: true });
+                col.addEventListener('click', activateDay);
+            }
+        });
+    });
+}
