@@ -3022,10 +3022,16 @@
                 <input id="noteTitleInput" type="text" placeholder="Note title..." style="width: 100%; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 0.85rem; font-weight: 600;" />
                 <textarea id="noteContentInput" rows="3" placeholder="Write your observation, cohort insight, or action item..." style="width: 100%; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 0.82rem; resize: vertical; font-family: var(--font);"></textarea>
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-                    <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); cursor: pointer;">
-                        <input id="noteShowInResultsToggle" type="checkbox" checked onchange="toggleResultsNotesVisibility(this.checked)" />
-                        <span>Show in Results</span>
-                    </label>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); cursor: pointer;">
+                            <input id="noteShowInResultsToggle" type="checkbox" checked onchange="toggleResultsNotesVisibility(this.checked)" />
+                            <span>Show in Results</span>
+                        </label>
+                        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); cursor: pointer;">
+                            <input id="noteShowInReportsToggle" type="checkbox" checked onchange="toggleReportsNotesVisibility(this.checked)" />
+                            <span>Show in Reports</span>
+                        </label>
+                    </div>
                     <div style="display: flex; gap: 6px;">
                         <button type="button" class="ghostBtn" onclick="toggleInlineNoteComposer(false)" style="padding: 5px 10px; font-size: 0.75rem;">Cancel</button>
                         <button id="saveInlineNoteBtn" type="button" class="primaryBtn" onclick="saveInlineNote()" style="padding: 5px 12px; font-size: 0.75rem;">Save Note</button>

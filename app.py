@@ -6003,6 +6003,31 @@ function exportEvidenceCSV() {{
 </body>
 </html>
 """
+            include_notes = request.args.get("notes", "true").lower() != "false"
+            if include_notes:
+                try:
+                    n_conn = get_connection()
+                    has_notes_tbl = n_conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='notes'").fetchone()[0]
+                    if has_notes_tbl:
+                        note_rows = n_conn.execute("SELECT title, content, created_at FROM notes ORDER BY note_id DESC").fetchall()
+                        if note_rows:
+                            import html as _html
+                            cards_html = "".join(
+                                f'<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;margin-bottom:10px;">'
+                                f'<div style="font-weight:700;color:#0F172A;font-size:14px;margin-bottom:4px;">{_html.escape(str(r["title"] or ""))}</div>'
+                                f'<div style="color:#475569;font-size:13px;line-height:1.5;white-space:pre-wrap;">{_html.escape(str(r["content"] or ""))}</div>'
+                                f'</div>'
+                                for r in note_rows
+                            )
+                            notes_section = (
+                                f'<div style="max-width:1100px;margin:24px auto;padding:20px 24px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;">'
+                                f'<h2 style="margin:0 0 12px;font-size:18px;color:#0F172A;border-bottom:2px solid #4F46E5;padding-bottom:6px;display:inline-block;">Analyst Notes &amp; Observations</h2>'
+                                f'{cards_html}</div>'
+                            )
+                            html_report = html_report.replace("</body>", f"{notes_section}</body>")
+                    n_conn.close()
+                except Exception:
+                    pass
             return Response(html_report, mimetype="text/html")
         except Exception as e:
             return Response(f"<h3>Failed to generate analysis report: {e}</h3>", mimetype="text/html"), 500

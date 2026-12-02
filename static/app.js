@@ -2607,7 +2607,8 @@ document.getElementById('exportReportBtn').addEventListener('click', () => {
     const company = encodeURIComponent(document.getElementById('companyNameInput').value.trim() || '');
     const currencySelect = document.getElementById('currencySelect');
     const currency = currencySelect ? encodeURIComponent(currencySelect.value) : 'USD';
-    window.open(`/api/export/report?company=${company}&currency=${currency}`, '_blank');
+    const includeNotes = localStorage.getItem('qiplo_show_notes_in_reports') !== 'false';
+    window.open(`/api/export/report?company=${company}&currency=${currency}&notes=${includeNotes}`, '_blank');
 });
 
 window.generateCustomReport = function() {
@@ -2618,7 +2619,8 @@ window.generateCustomReport = function() {
     const friction = document.getElementById('repOptFriction')?.checked !== false;
     const causes = document.getElementById('repOptCauses')?.checked !== false;
     const playbook = document.getElementById('repOptPlaybook')?.checked !== false;
-    window.open(`/api/export/report?company=${company}&currency=${currency}&clv=${clv}&friction=${friction}&causes=${causes}&playbook=${playbook}`, '_blank');
+    const includeNotes = localStorage.getItem('qiplo_show_notes_in_reports') !== 'false';
+    window.open(`/api/export/report?company=${company}&currency=${currency}&clv=${clv}&friction=${friction}&causes=${causes}&playbook=${playbook}&notes=${includeNotes}`, '_blank');
 };
 
 document.getElementById('companyNameInput').addEventListener('input', debounce(() => {
@@ -3035,6 +3037,10 @@ function renderResultsNotes(notes) {
 window.toggleResultsNotesVisibility = function(show) {
     localStorage.setItem('qiplo_show_notes_in_results', show ? 'true' : 'false');
     renderResultsNotes(window._qiploNotes || []);
+};
+
+window.toggleReportsNotesVisibility = function(show) {
+    localStorage.setItem('qiplo_show_notes_in_reports', show ? 'true' : 'false');
 };
 
 window.toggleInlineNoteComposer = function(forceState) {
