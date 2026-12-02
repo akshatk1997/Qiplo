@@ -451,3 +451,88 @@ select:focus {
     border-color: #3b82f6 !important;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16) !important;
 }
+
+
+/* Unified Main Page Theme Tokens for Settings & Access Roles */
+body.dark-theme {
+    --bg: #070B14;
+    --surface: #0D121F;
+    --surface-2: #141B2D;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --accent: #6366F1;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+}
+
+body.light-theme {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --muted: #64748B;
+    --accent: #4F46E5;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+}
+
+.settings-topbar {
+    background: var(--surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 24px !important;
+    flex-wrap: wrap;
+}
+
+.settings-topbar-actions {
+    margin-left: auto;
+}
+
+.settings-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.settings-back-btn:hover {
+    border-color: var(--accent);
+}
+
+.settings-card {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+}
+
+.settings-select,
+.settings-form input {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    border-radius: 10px !important;
+}
+
+@media (max-width: 768px) {
+    .settings-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .settings-topbar {
+        padding: 12px 16px !important;
+    }
+}

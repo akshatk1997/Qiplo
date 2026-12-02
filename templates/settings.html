@@ -10,8 +10,17 @@
     <link rel="stylesheet" href="/static/settings.css" />
 </head>
 <body class="dark-theme">
+    <script>
+        (function() {
+            const saved = localStorage.getItem('qiplo_theme');
+            if (saved === 'light') {
+                document.body.classList.remove('dark-theme');
+                document.body.classList.add('light-theme');
+            }
+        })();
+    </script>
     <header class="settings-topbar">
-        <a href="/" class="settings-logo" aria-label="Back to Qiplo Home">
+        <a href="/dashboard" class="settings-logo" aria-label="Back to Qiplo Workspace">
             <svg class="logoSvg" viewBox="0 0 32 32" width="28" height="28" role="img" style="display: block;">
                 <defs>
                     <linearGradient id="qiploGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -27,8 +36,11 @@
             <span class="logoSubLabel">QIPLO</span>
         </a>
         <div class="settings-brand">
-            <h1>Network Settings</h1>
-            <p class="settings-tagline">Proxy pool, IP rotation, and outbound routing controls</p>
+            <h1>Settings &amp; Access Roles</h1>
+            <p class="settings-tagline">Device view, proxy routing, and workspace access controls</p>
+        </div>
+        <div class="settings-topbar-actions">
+            <a href="/dashboard" class="settings-back-btn">&larr; Back to Workspace</a>
         </div>
     </header>
 
