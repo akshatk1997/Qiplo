@@ -2960,31 +2960,106 @@ async function fetchNotes() {
     }
 }
 
-function renderNotesList(notes) {
-    const container = document.getElementById('notesList');
-    if (!container) return;
-    if (!notes.length) {
-        container.innerHTML = '<p class="emptyHint">No saved notes in your notebook. Click + to add one.</p>';
-        return;
+function renderNoteBodySafe(content) {
+    const raw = String(content || '');
+    if (typeof marked !== 'undefined' && typeof marked.parse === 'function') {
+        try { return marked.parse(raw); } catch (e) {}
     }
-    
-    container.innerHTML = notes.map(n => `
-        <div class="noteItem" id="note-${n.note_id}">
-            <div class="noteItemHead">
-                <h4>${n.title}</h4>
-                <button class="deleteNoteBtn" onclick="deleteNote(${n.note_id})">&times;</button>
-            </div>
-            <div class="noteItemContent">${marked.parse(n.content)}</div>
-        </div>
-    `).join('');
+    return raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
 }
 
-async function createNote() {
-    const title = prompt("Enter note title:");
-    if (!title) return;
-    const content = prompt("Enter note content:");
-    if (!content) return;
-    
+function renderNotesList(notes) {
+    window._qiploNotes = Array.isArray(notes) ? notes : [];
+    const container = document.getElementById('notesList');
+    if (container) {
+        if (!window._qiploNotes.length) {
+            container.innerHTML = '<p class="emptyHint">No saved notes in your notebook. Click + New to add one.</p>';
+        } else {
+            container.innerHTML = window._qiploNotes.map(n => `
+                <div class="noteItem" id="note-${n.note_id}">
+                    <div class="noteItemHead">
+                        <h4>${n.title}</h4>
+                        <button class="deleteNoteBtn" onclick="deleteNote(${n.note_id})" title="Delete note">&times;</button>
+                    </div>
+                    <div class="noteItemContent">${renderNoteBodySafe(n.content)}</div>
+                </div>
+            `).join('');
+        }
+    }
+    renderResultsNotes(window._qiploNotes);
+}
+
+function renderResultsNotes(notes) {
+    const list = Array.isArray(notes) ? notes : (window._qiploNotes || []);
+    const panel = document.getElementById('resultsNotesPanel');
+    const showBar = document.getElementById('resultsNotesShowBar');
+    const listEl = document.getElementById('resultsNotesList');
+    const countBadge = document.getElementById('resultsNotesCountBadge');
+    const collapsedCount = document.getElementById('resultsNotesCollapsedCount');
+    const pref = localStorage.getItem('qiplo_show_notes_in_results');
+    const shouldShow = pref === null ? true : pref === 'true';
+
+    const toggleCheckbox = document.getElementById('noteShowInResultsToggle');
+    if (toggleCheckbox) toggleCheckbox.checked = shouldShow;
+    if (countBadge) countBadge.textContent = list.length;
+    if (collapsedCount) collapsedCount.textContent = list.length;
+
+    if (!list.length) {
+        if (panel) panel.classList.add('hidden');
+        if (showBar) showBar.classList.add('hidden');
+        return;
+    }
+
+    if (listEl) {
+        listEl.innerHTML = list.map(n => `
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <strong style="font-size: 0.84rem; color: var(--text);">${n.title}</strong>
+                    <button type="button" class="deleteNoteBtn" onclick="deleteNote(${n.note_id})" title="Delete note" style="font-size: 1rem; line-height: 1;">&times;</button>
+                </div>
+                <div style="font-size: 0.78rem; color: var(--muted); line-height: 1.45;">${renderNoteBodySafe(n.content)}</div>
+            </div>
+        `).join('');
+    }
+
+    if (shouldShow) {
+        if (panel) panel.classList.remove('hidden');
+        if (showBar) showBar.classList.add('hidden');
+    } else {
+        if (panel) panel.classList.add('hidden');
+        if (showBar) showBar.classList.remove('hidden');
+    }
+    if (window.lucide) try { window.lucide.createIcons(); } catch (e) {}
+}
+
+window.toggleResultsNotesVisibility = function(show) {
+    localStorage.setItem('qiplo_show_notes_in_results', show ? 'true' : 'false');
+    renderResultsNotes(window._qiploNotes || []);
+};
+
+window.toggleInlineNoteComposer = function(forceState) {
+    const composer = document.getElementById('inlineNoteComposer');
+    if (!composer) return;
+    const isHidden = composer.classList.contains('hidden');
+    const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+    composer.classList.toggle('hidden', !shouldOpen);
+    if (shouldOpen) {
+        const titleEl = document.getElementById('noteTitleInput');
+        if (titleEl) setTimeout(() => titleEl.focus(), 50);
+    }
+};
+
+window.saveInlineNote = async function() {
+    const titleEl = document.getElementById('noteTitleInput');
+    const contentEl = document.getElementById('noteContentInput');
+    const btn = document.getElementById('saveInlineNoteBtn');
+    const title = titleEl ? titleEl.value.trim() : '';
+    const content = contentEl ? contentEl.value.trim() : '';
+    if (!title || !content) {
+        if (typeof showNotification === 'function') showNotification('⚠️ Please enter both a note title and content.');
+        return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
     try {
         const res = await fetch('/api/notes', {
             method: 'POST',
@@ -2992,11 +3067,21 @@ async function createNote() {
             body: JSON.stringify({ title, content })
         });
         if (res.ok) {
-            fetchNotes();
+            if (titleEl) titleEl.value = '';
+            if (contentEl) contentEl.value = '';
+            toggleInlineNoteComposer(false);
+            await fetchNotes();
+            if (typeof showNotification === 'function') showNotification('✅ Note saved & synced.');
         }
     } catch (e) {
-        console.error("Failed to create note", e);
+        console.error('Failed to save note', e);
+    } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Save Note'; }
     }
+};
+
+async function createNote() {
+    toggleInlineNoteComposer(true);
 }
 
 async function deleteNote(noteId) {

@@ -1779,6 +1779,29 @@
                 </div>
 
                 <!-- 5. Structured Table -->
+                <!-- Results Analyst Notes Sync Panel -->
+                <div id="resultsNotesWrapper" style="margin-bottom: 14px;">
+                    <div id="resultsNotesShowBar" class="hidden" style="display: flex; justify-content: flex-end; margin-bottom: 8px;">
+                        <button type="button" class="ghostBtn" onclick="toggleResultsNotesVisibility(true)" style="padding: 5px 12px; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);">
+                            <i data-lucide="sticky-note" class="lucide-icon" style="width: 13px; height: 13px; color: var(--accent);"></i>
+                            <span>Show Notes (<span id="resultsNotesCollapsedCount">0</span>)</span>
+                        </button>
+                    </div>
+                    <div id="resultsNotesPanel" class="hidden" style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <i data-lucide="sticky-note" class="lucide-icon" style="width: 16px; height: 16px; color: var(--accent);"></i>
+                                <h4 style="margin: 0; font-size: 0.92rem; font-weight: 700; color: var(--text);">Analyst Notes</h4>
+                                <span id="resultsNotesCountBadge" style="font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(99, 102, 241, 0.14); color: var(--accent);">0</span>
+                            </div>
+                            <button type="button" class="ghostBtn" onclick="toggleResultsNotesVisibility(false)" style="padding: 4px 10px; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 5px;">
+                                <i data-lucide="eye-off" class="lucide-icon" style="width: 12px; height: 12px;"></i> Hide from Results
+                            </button>
+                        </div>
+                        <div id="resultsNotesList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;"></div>
+                    </div>
+                </div>
+
                 <div class="tableWrap resultTableWrap">
                     <table id="predictionTable" class="predictionTable">
                         <thead id="predictionHead">
@@ -2990,7 +3013,24 @@
                         <i data-lucide="chevron-right" class="lucide-icon" style="width: 14px; height: 14px;"></i>
                     </button>
                 </div>
-                <button id="createNoteBtn" class="ghostBtn" type="button">+</button>
+                <button id="createNoteBtn" class="primaryBtn" type="button" onclick="toggleInlineNoteComposer()" style="padding: 5px 11px; font-size: 0.78rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px;" title="Add New Note">
+                    <i data-lucide="plus" class="lucide-icon" style="width: 13px; height: 13px;"></i> New
+                </button>
+            </div>
+            <!-- Inline Note Composer -->
+            <div id="inlineNoteComposer" class="inlineNoteComposer hidden" style="padding: 12px; margin-bottom: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; gap: 8px;">
+                <input id="noteTitleInput" type="text" placeholder="Note title..." style="width: 100%; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 0.85rem; font-weight: 600;" />
+                <textarea id="noteContentInput" rows="3" placeholder="Write your observation, cohort insight, or action item..." style="width: 100%; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 0.82rem; resize: vertical; font-family: var(--font);"></textarea>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                    <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); cursor: pointer;">
+                        <input id="noteShowInResultsToggle" type="checkbox" checked onchange="toggleResultsNotesVisibility(this.checked)" />
+                        <span>Show in Results</span>
+                    </label>
+                    <div style="display: flex; gap: 6px;">
+                        <button type="button" class="ghostBtn" onclick="toggleInlineNoteComposer(false)" style="padding: 5px 10px; font-size: 0.75rem;">Cancel</button>
+                        <button id="saveInlineNoteBtn" type="button" class="primaryBtn" onclick="saveInlineNote()" style="padding: 5px 12px; font-size: 0.75rem;">Save Note</button>
+                    </div>
+                </div>
             </div>
             <div class="notesList" id="notesList">
                 <!-- Saved notes will go here -->
