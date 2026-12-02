@@ -6007,9 +6007,9 @@ function exportEvidenceCSV() {{
             if include_notes:
                 try:
                     n_conn = get_connection()
-                    has_notes_tbl = n_conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='notes'").fetchone()[0]
+                    has_notes_tbl = n_conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='user_notes'").fetchone()[0]
                     if has_notes_tbl:
-                        note_rows = n_conn.execute("SELECT title, content, created_at FROM notes ORDER BY note_id DESC").fetchall()
+                        note_rows = n_conn.execute("SELECT title, content, created_at FROM user_notes ORDER BY created_at DESC").fetchall()
                         if note_rows:
                             import html as _html
                             cards_html = "".join(
