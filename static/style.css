@@ -13011,3 +13011,117 @@ body.light-theme .sourceRows {
         animation: none !important;
     }
 }
+
+
+/* ==============================================================================
+   Q AI LAUNCHER & CHAT WINDOW VISIBILITY (DARK + LIGHT MODE)
+   ============================================================================== */
+#copilotLauncherBtn.copilotLauncherOval {
+    background: linear-gradient(135deg, #1E1B4B 0%, #4F46E5 100%) !important;
+    border: 1.5px solid rgba(129, 140, 248, 0.55) !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.35) !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 14px !important;
+    padding: 0 !important;
+    pointer-events: auto !important;
+}
+
+body.light-theme #copilotLauncherBtn.copilotLauncherOval {
+    background: linear-gradient(135deg, #4338CA 0%, #2563EB 100%) !important;
+    border: 1.5px solid rgba(79, 70, 229, 0.45) !important;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28) !important;
+}
+
+/* Dark Mode Q AI Chat Window */
+.floatingCopilotWindow {
+    background: #0D121F !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #F8FAFC !important;
+}
+
+.floatingCopilotWindow .floatingCopilotTitle {
+    color: #FFFFFF !important;
+}
+
+.floatingCopilotWindow .floatingCopilotSubtitle {
+    color: #94A3B8 !important;
+}
+
+.floatingCopilotWindow .msg.bot {
+    background: #141B2D !important;
+    color: #F1F5F9 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.floatingCopilotWindow .msg.user {
+    background: #4F46E5 !important;
+    color: #FFFFFF !important;
+}
+
+.floatingCopilotWindow .copilotHeaderBtn,
+.floatingCopilotWindow .copilotCloseBtn {
+    color: #CBD5E1 !important;
+}
+
+/* Light Mode Q AI Chat Window */
+body.light-theme .floatingCopilotWindow {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16) !important;
+}
+
+body.light-theme .floatingCopilotWindow .floatingCopilotHeader {
+    background: #F8FAFC !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+}
+
+body.light-theme .floatingCopilotWindow .floatingCopilotBadge {
+    background: #4F46E5 !important;
+}
+
+body.light-theme .floatingCopilotWindow .floatingCopilotTitle {
+    color: #0F172A !important;
+}
+
+body.light-theme .floatingCopilotWindow .floatingCopilotSubtitle {
+    color: #475569 !important;
+}
+
+body.light-theme .floatingCopilotWindow .apiKeyWrapper {
+    background: #F1F5F9 !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+}
+
+body.light-theme .floatingCopilotWindow #geminiApiKeyInput {
+    color: #0F172A !important;
+}
+
+body.light-theme .floatingCopilotWindow .msg.bot {
+    background: #F1F5F9 !important;
+    color: #0F172A !important;
+    border: 1px solid #E2E8F0 !important;
+}
+
+body.light-theme .floatingCopilotWindow .msg.user {
+    background: #4F46E5 !important;
+    color: #FFFFFF !important;
+}
+
+body.light-theme .floatingCopilotWindow .chatForm {
+    background: #F8FAFC !important;
+    border-top: 1px solid #E2E8F0 !important;
+}
+
+body.light-theme .floatingCopilotWindow .chatForm input,
+body.light-theme .floatingCopilotWindow #chatInput {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+body.light-theme .floatingCopilotWindow .copilotHeaderBtn,
+body.light-theme .floatingCopilotWindow .copilotCloseBtn {
+    color: #334155 !important;
+}
