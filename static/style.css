@@ -12991,33 +12991,18 @@ body.light-theme .sourceRows {
     }
 }
 
+/* Static, Centered Q AI Launcher */
 #copilotLauncherBtn.copilotLauncherOval {
     position: relative;
-    overflow: hidden;
-    animation: qAiFloat 3.6s ease-in-out infinite, qAiAuroraGlow 3.2s ease-in-out infinite !important;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease !important;
+    animation: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
 #copilotLauncherBtn.copilotLauncherOval::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 45%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-    animation: qAiSheen 4.5s ease-in-out infinite;
-    pointer-events: none;
-}
-
-#copilotLauncherBtn.copilotLauncherOval:hover {
-    animation-play-state: paused !important;
-    transform: translateY(-4px) scale(1.06) !important;
-    filter: brightness(1.08);
-}
-
-#copilotLauncherBtn.copilotLauncherOval:active {
-    transform: translateY(-1px) scale(0.97) !important;
+    display: none !important;
+    animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
