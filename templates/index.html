@@ -6,18 +6,18 @@
     <title>BISO — Never Lose a Customer Again | Powered By Qiplo Sense Pvt. Ltd.</title>
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
     <link rel="apple-touch-icon" href="/static/favicon.svg" />
-    <meta name="description" content="Qiplo is a professional customer churn predictive modeling platform built on SOTA Tabular Hybrid Attention Transformer telemetry to analyze customer attrition, automate high-risk SLA notifications, manage CSM assignments, and optimize SaaS retention campaign ROI." />
+    <meta name="description" content="Biso is a professional customer churn predictive modeling platform built on SOTA Tabular Hybrid Attention Transformer telemetry to analyze customer attrition, automate high-risk SLA notifications, manage CSM assignments, and optimize SaaS retention campaign ROI." />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Qiplo — Advanced Customer Churn Predictive Platform" />
+    <meta property="og:title" content="Biso — Advanced Customer Churn Predictive Platform" />
     <meta property="og:description" content="Proactively predict customer attrition, configure automated SLA alerts, assign CSM tasks, and build strategic pitch decks to maximize ARR preservation." />
     <meta property="og:image" content="/static/assets/og-image.png" />
     <meta property="og:url" content="https://qiplo.vercel.app" />
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Qiplo — Advanced Customer Churn Predictive Platform" />
+    <meta name="twitter:title" content="Biso — Advanced Customer Churn Predictive Platform" />
     <meta name="twitter:description" content="Proactively predict customer attrition, configure automated SLA alerts, assign CSM tasks, and build strategic pitch decks to maximize ARR preservation." />
     <meta name="twitter:image" content="/static/assets/og-image.png" />
 
@@ -79,21 +79,21 @@
 <body class="dark-theme">
     <header class="topbar">
         <div class="topbarLeft">
-            <div class="logoBox" aria-label="Qiplo Logo">
-                <svg class="logoSvg" viewBox="0 0 32 32" width="34" height="34" role="img" style="display: block;">
-                    <defs>
-                        <linearGradient id="qiploGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#8B5CF6" />
-                            <stop offset="100%" stop-color="#D946EF" />
-                        </linearGradient>
-                    </defs>
-                    <rect width="32" height="32" rx="8" fill="#11131E" stroke="url(#qiploGrad)" stroke-width="1.5" />
-                    <circle cx="13.5" cy="13.5" r="5.5" fill="none" stroke="url(#qiploGrad)" stroke-width="2.5" />
-                    <circle cx="18.5" cy="18.5" r="4" fill="none" stroke="#FFFFFF" stroke-width="2.5" />
-                    <circle cx="21" cy="21" r="1.5" fill="url(#qiploGrad)" />
-                </svg>
-                <span class="logoSubLabel">QIPLO</span>
-                <span id="brandTitle" style="display: none;">Qiplo</span>
+            <div class="logoBox" aria-label="Biso Logo">
+                <svg class="logoSvg" viewBox="0 0 32 32" width="32" height="32" role="img" style="display: block;">
+                <defs>
+                    <linearGradient id="bisoGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4F46E5" />
+                        <stop offset="55%" stop-color="#3B82F6" />
+                        <stop offset="100%" stop-color="#06B6D4" />
+                    </linearGradient>
+                </defs>
+                <rect width="32" height="32" rx="8" fill="#0D121F" stroke="url(#bisoGradNav)" stroke-width="1.5" />
+                <path d="M10.5 8.5H16.5C18.7 8.5 20.5 10.1 20.5 12.1C20.5 13.7 19.3 15 17.6 15.4C19.8 15.8 21.5 17.4 21.5 19.6C21.5 21.8 19.6 23.5 17.1 23.5H10.5V8.5Z" fill="none" stroke="url(#bisoGradNav)" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M10.5 15.6H17.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+                <span class="logoSubLabel">BISO</span>
+                <span id="brandTitle" style="display: none;">Biso</span>
             </div>
             <div class="topbarTitle">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -1036,7 +1036,7 @@
                                 </div>
                                 <div class="heroPromptInputRow">
                                     <input type="text" id="heroPromptInput" class="heroPromptInput" placeholder="I want to know what caused the drop-off in high-risk retention cohorts..." data-i18n="prompt_dock_placeholder" autocomplete="off" />
-                                    <button type="button" id="heroPromptSubmitBtn" class="heroPromptSubmitBtn" onclick="submitHeroPrompt(event)" title="Ask Qiplo AI Copilot">
+                                    <button type="button" id="heroPromptSubmitBtn" class="heroPromptSubmitBtn" onclick="submitHeroPrompt(event)" title="Ask Biso AI Copilot">
                                         <i data-lucide="arrow-right" class="lucide-icon"></i>
                                     </button>
                                 </div>
@@ -1981,7 +1981,7 @@
                                 <i data-lucide="help-circle" class="lucide-icon" style="color: var(--accent-2); width: 22px; height: 22px;"></i>
                                 <span class="console-title">What's wrong with my business?</span>
                             </div>
-                            <span class="console-tag" id="diagnosticsConsoleTag">Qiplo Closed-Loop Decision Diagnostics</span>
+                            <span class="console-tag" id="diagnosticsConsoleTag">Biso Closed-Loop Decision Diagnostics</span>
                         </div>
                         
                         <div class="console-body-grid">
@@ -2719,7 +2719,7 @@
                                     <i data-lucide="book-open" class="lucide-icon"></i> Glossary, Financial Metrics & Corporate Policies
                                     <button id="guideInfoBtn" onclick="openToolInfo()" class="infoCircleBtn" type="button" aria-label="Tool Information" title="Tool A to Z Guide" style="background: var(--surface-3); border: 1px solid var(--border); color: var(--accent-2); width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 0; line-height: 1; transition: all 0.2s ease;">i</button>
                                 </h2>
-                                <p style="margin: 4px 0 0; color: var(--muted); font-size: 0.9rem;">Comprehensive guide matching Qiplo's core motive: <em>"Never lose a customer again."</em></p>
+                                <p style="margin: 4px 0 0; color: var(--muted); font-size: 0.9rem;">Comprehensive guide matching Biso's core motive: <em>"Never lose a customer again."</em></p>
                             </div>
                             <div style="background: var(--accent-soft); border: 1px solid var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; color: var(--accent); font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
                                 <i data-lucide="shield-check" class="lucide-icon"></i> Official Corporate Governance Guide
@@ -2734,7 +2734,7 @@
                             <i data-lucide="target" class="lucide-icon"></i> 1. Platform Motive & Customer Retention Philosophy
                         </h3>
                         <p style="color: var(--muted); font-size: 0.92rem; line-height: 1.6; margin-top: 0;">
-                            <strong>Qiplo</strong> is built on a single core principle: <strong>"Never lose a customer again."</strong> Modern SaaS, subscription, and contractual businesses thrive on recurring revenue predictability rather than one-time transaction fees.
+                            <strong>Biso</strong> is built on a single core principle: <strong>"Never lose a customer again."</strong> Modern SaaS, subscription, and contractual businesses thrive on recurring revenue predictability rather than one-time transaction fees.
                         </p>
                         <div class="guideResponsiveGrid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px;">
                             <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
@@ -2906,7 +2906,7 @@
                             <i data-lucide="layout-grid" class="lucide-icon"></i> 6. Enterprise Retention Control Modules
                         </h3>
                         <p style="color: var(--muted); font-size: 0.92rem; line-height: 1.6; margin-top: 0; margin-bottom: 16px;">
-                            Learn how to leverage Qiplo's advanced retention operations panel to collaborate, integrate, test, and audit compliance trails.
+                            Learn how to leverage Biso's advanced retention operations panel to collaborate, integrate, test, and audit compliance trails.
                         </p>
                         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px;">
                             <div class="termBox" style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px;">
@@ -3073,13 +3073,13 @@
     <div id="toolInfoModal" class="magnificZoomModal hidden" onclick="closeToolInfo()">
         <div class="magnificZoomContent" onclick="event.stopPropagation()" style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; max-width: 700px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: left; box-shadow: var(--shadow);">
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 18px;">
-                <h3 style="margin: 0; font-family: var(--font-heading); font-size: 1.3rem; color: var(--accent); display: flex; align-items: center; gap: 8px;"><i data-lucide="info" class="lucide-icon"></i> Qiplo — Platform Operations & Intelligence Guide</h3>
+                <h3 style="margin: 0; font-family: var(--font-heading); font-size: 1.3rem; color: var(--accent); display: flex; align-items: center; gap: 8px;"><i data-lucide="info" class="lucide-icon"></i> Biso — Platform Operations & Intelligence Guide</h3>
                 <button onclick="closeToolInfo()" style="background: transparent; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; line-height: 1;">&times;</button>
             </div>
             
             <div style="font-size: 0.88rem; line-height: 1.55; color: var(--text);">
                 <p style="margin-top: 0; margin-bottom: 18px;">
-                    <strong>Qiplo</strong> is a state-of-the-art Business Decision Intelligence Platform. It leverages advanced predictive models to evaluate risk, identify revenue leakages, prioritize root-cause segments, and drive automated closed-loop resolution playbooks.
+                    <strong>Biso</strong> is a state-of-the-art Business Decision Intelligence Platform. It leverages advanced predictive models to evaluate risk, identify revenue leakages, prioritize root-cause segments, and drive automated closed-loop resolution playbooks.
                 </p>
 
                 <!-- Decision Intelligence Pipeline Section -->
@@ -3201,7 +3201,7 @@
         <div class="magnificZoomContent" onclick="event.stopPropagation()" style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; max-width: 500px; width: 90%; max-height: 85vh; overflow-y: auto; text-align: left; box-shadow: var(--shadow); position: relative;">
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 18px;">
                 <h3 style="margin: 0; font-family: var(--font-heading); font-size: 1.2rem; color: var(--accent-2); display: flex; align-items: center; gap: 8px;">
-                    <i data-lucide="wrench" class="lucide-icon"></i> Qiplo Closed-Loop Resolution
+                    <i data-lucide="wrench" class="lucide-icon"></i> Biso Closed-Loop Resolution
                 </h3>
                 <button onclick="closeResolutionWizard()" style="background: transparent; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; line-height: 1;">&times;</button>
             </div>
@@ -3850,7 +3850,7 @@
         <div id="laserPointerCircle" class="laserPointerCircle hidden"></div>
         <div class="presenterHeader">
             <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="logoBadge">QIPLO GAMMA LIVE</span>
+                <span class="logoBadge">BISO GAMMA LIVE</span>
                 <span id="presenterDeckTitle" style="font-size: 0.85rem; font-weight: 700; color: #ffffff;">Executive Presentation</span>
             </div>
             <div style="display: flex; align-items: center; gap: 10px;">
