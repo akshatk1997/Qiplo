@@ -7850,7 +7850,7 @@ button, select, input, a, .tab, .chip, .workflowStepCard, .special-module-card, 
    ========================================================================== */
 .floatingCopilotDock {
     position: fixed;
-    bottom: 24px;
+    bottom: 68px;
     right: 24px;
     z-index: 1000;
     display: flex;
