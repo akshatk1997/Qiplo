@@ -13166,3 +13166,61 @@ body.light-theme .dropdown-item:hover {
         right: 8px !important;
     }
 }
+
+
+/* ==============================================================================
+   SIMPLE CLASSIC 3-DOT DROPDOWN STYLING
+   ============================================================================== */
+.dropdown-menu {
+    width: 300px !important;
+    padding: 8px !important;
+}
+
+.dropdown-menu .menu-folder {
+    border: none !important;
+    background: transparent !important;
+    margin-bottom: 4px !important;
+}
+
+.dropdown-menu .folder-header {
+    padding: 6px 10px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: var(--muted) !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--border) !important;
+    margin-bottom: 4px !important;
+}
+
+.dropdown-menu .folder-icon-box {
+    display: none !important;
+}
+
+.dropdown-menu .dropdown-item {
+    padding: 8px 10px !important;
+    gap: 10px !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.dropdown-menu .item-icon-box {
+    width: 24px !important;
+    height: 24px !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.dropdown-menu .item-label {
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+}
+
+.dropdown-menu .item-meta {
+    font-size: 0.72rem !important;
+    color: var(--muted) !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
