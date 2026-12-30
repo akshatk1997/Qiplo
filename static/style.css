@@ -13224,3 +13224,218 @@ body.light-theme .dropdown-item:hover {
     border: none !important;
     padding: 0 !important;
 }
+
+
+/* ==============================================================================
+   CLASSIC SAAS 3-DOT POPOVER MENU (#mobileMenuDropdown.header-more-dropdown)
+   Fixes clipped folders, hides bulky slider, removes box clutter, keeps all JS intact
+   ============================================================================== */
+#mobileMenuDropdown.header-more-dropdown {
+    width: 300px !important;
+    max-width: min(92vw, 320px) !important;
+    max-height: 76vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px !important;
+    gap: 2px !important;
+    border-radius: 14px !important;
+    background: #0D121F !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+    z-index: 2500 !important;
+    scrollbar-width: thin !important;
+}
+
+body.light-theme #mobileMenuDropdown.header-more-dropdown {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* Remove bulky Category Slider UI while preserving DOM for JS safety */
+#mobileMenuDropdown #menuSliderWrapper {
+    display: none !important;
+}
+
+/* Clean minimal session strip at top */
+#mobileMenuDropdown .dropdown-user-session {
+    flex-shrink: 0 !important;
+    padding: 8px 10px 10px 10px !important;
+    margin: 0 0 6px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+body.light-theme #mobileMenuDropdown .dropdown-user-session {
+    border-bottom: 1px solid #E2E8F0 !important;
+}
+
+#mobileMenuDropdown .userProfileRole {
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    color: var(--text) !important;
+}
+
+#mobileMenuDropdown .user-session-pill {
+    font-size: 0.66rem !important;
+    font-weight: 700 !important;
+    padding: 2px 7px !important;
+    border-radius: 999px !important;
+}
+
+/* Unclip every folder completely & remove nested boxes */
+#mobileMenuDropdown .menu-folder {
+    display: block !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 4px 0 6px 0 !important;
+}
+
+#mobileMenuDropdown .menu-folder + .menu-folder {
+    border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+body.light-theme #mobileMenuDropdown .menu-folder + .menu-folder {
+    border-top: 1px solid #F1F5F9 !important;
+}
+
+#mobileMenuDropdown .folder-header {
+    padding: 6px 10px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 6px !important;
+    min-height: 28px !important;
+}
+
+#mobileMenuDropdown .folder-icon-box,
+#mobileMenuDropdown .folder-pill {
+    display: none !important;
+}
+
+#mobileMenuDropdown .folder-title {
+    font-size: 0.69rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #94A3B8 !important;
+}
+
+body.light-theme #mobileMenuDropdown .folder-title {
+    color: #64748B !important;
+}
+
+#mobileMenuDropdown .folder-chevron {
+    width: 14px !important;
+    height: 14px !important;
+    color: #64748B !important;
+}
+
+/* Guarantee all items inside folders are 100% visible */
+#mobileMenuDropdown .menu-folder > div,
+#mobileMenuDropdown .folder-items,
+#mobileMenuDropdown .folder-content {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 2px 0 !important;
+    gap: 1px !important;
+}
+
+#mobileMenuDropdown .dropdown-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #F1F5F9 !important;
+    transition: background 0.14s ease !important;
+}
+
+body.light-theme #mobileMenuDropdown .dropdown-item {
+    color: #0F172A !important;
+}
+
+#mobileMenuDropdown .dropdown-item:hover {
+    background: rgba(99, 102, 241, 0.14) !important;
+}
+
+body.light-theme #mobileMenuDropdown .dropdown-item:hover {
+    background: #F1F5F9 !important;
+}
+
+#mobileMenuDropdown .item-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    min-width: 0 !important;
+}
+
+#mobileMenuDropdown .item-icon-box {
+    width: 22px !important;
+    height: 22px !important;
+    flex-shrink: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+#mobileMenuDropdown .item-icon-box svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+#mobileMenuDropdown .item-label {
+    font-size: 0.83rem !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+#mobileMenuDropdown .item-meta {
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+    color: #94A3B8 !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 2px !important;
+    flex-shrink: 0 !important;
+}
+
+body.light-theme #mobileMenuDropdown .item-meta {
+    color: #64748B !important;
+}
+
+/* Clean compact language grid */
+#mobileMenuDropdown .lang-grid-card {
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
+    min-height: 32px !important;
+    font-size: 0.78rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.light-theme #mobileMenuDropdown .lang-grid-card {
+    border: 1px solid #E2E8F0 !important;
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+}
