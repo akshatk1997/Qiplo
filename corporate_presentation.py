@@ -388,7 +388,7 @@ def generate_corporate_deck_json(
         "id": "slide_1",
         "layout": "title",
         "title": "Portfolio Retention Audit & ARR Preservation Strategy",
-        "subtitle": "Board of Directors Executive Briefing • Qiplo Continuous Intelligence Engine",
+        "subtitle": "Board of Directors Executive Briefing • Biso Continuous Intelligence Engine",
         "notes": "Presenter intro. Analysis reflects live production telemetry as of Q1 2026. All figures trace to active billing records.",
         "locked": False,
         "blocks": [
@@ -607,7 +607,7 @@ def generate_corporate_deck_json(
         "layout": "recommendation-table",
         "title": "Action Plan: Automated Dispatch of Four Prescriptive Playbooks Across Tier-1 Accounts",
         "subtitle": "Direct operational assignments, owners, and expected impact metrics",
-        "notes": "Action items are integrated into Qiplo webhook routing for automated Slack and Teams notifications.",
+        "notes": "Action items are integrated into Biso webhook routing for automated Slack and Teams notifications.",
         "locked": False,
         "blocks": [
             {
@@ -704,7 +704,7 @@ def generate_corporate_deck_json(
 
     deck_json = {
         "meta": {
-            "title": "Qiplo Corporate Retention Deck",
+            "title": "Biso Corporate Retention Deck",
             "audience": audience,
             "purpose": purpose,
             "language": language,
@@ -718,7 +718,7 @@ def generate_corporate_deck_json(
                 "heading": "Plus Jakarta Sans",
                 "body": "Inter"
             },
-            "logo": "Qiplo",
+            "logo": "Biso",
             "density": "standard"
         },
         "slides": resolved_slides,
@@ -893,7 +893,7 @@ def export_corporate_deck_to_pptx(
         tf = b_box.text_frame
         tf.word_wrap = True
         p = tf.paragraphs[0]
-        p.text = f"QIPLO CORPORATE AUDIT • SLIDE {s_idx+1:02d} OF {len(deck.get('slides', [])):02d}"
+        p.text = f"BISO CORPORATE AUDIT • SLIDE {s_idx+1:02d} OF {len(deck.get('slides', [])):02d}"
         p.font.size = Pt(9)
         p.font.bold = True
         p.font.color.rgb = accent2_rgb
@@ -1053,7 +1053,7 @@ def export_corporate_deck_to_pptx(
         ftr_box = slide.shapes.add_textbox(Inches(0.6), ftr_y, Inches(12.2), Inches(0.35))
         tf_f = ftr_box.text_frame
         p_f = tf_f.paragraphs[0]
-        p_f.text = f"Qiplo Intelligence Platform • Source: {deck.get('meta', {}).get('dataset_id', 'Live Lakehouse')} • Confidential (Board Eyes Only)"
+        p_f.text = f"Biso Intelligence Platform • Source: {deck.get('meta', {}).get('dataset_id', 'Live Lakehouse')} • Confidential (Board Eyes Only)"
         p_f.font.size = Pt(9)
         p_f.font.color.rgb = muted_rgb
 

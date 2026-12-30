@@ -4990,13 +4990,13 @@ function generateLocalSlides(numSlides, customPrompt, shouldShuffle) {
         return [];
     }
 
-    const titleTopic = customPrompt ? customPrompt.trim() : "Qiplo Executive Presentation";
+    const titleTopic = customPrompt ? customPrompt.trim() : "Biso Executive Presentation";
     const titleCap = titleTopic.charAt(0).toUpperCase() + titleTopic.slice(1);
     
     let localPool = [
         {
             "layout": "title",
-            "title": customPrompt ? `Custom Profile: ${customPrompt}` : "Qiplo Executive Presentation",
+            "title": customPrompt ? `Custom Profile: ${customPrompt}` : "Biso Executive Presentation",
             "subtitle": `Business Decision Intelligence Platform — ${total_cust} Accounts Evaluated`
         },
         {
@@ -5281,7 +5281,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-title">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Never lose a customer again.</span>
                     </div>
                     <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 16px 0; gap: 24px;">
@@ -5322,7 +5322,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-split">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Live Dataset Risk Distribution Audit</span>
                     </div>
                     <div style="display: flex; gap: 24px; margin: 14px 0; align-items: center; justify-content: space-between; width: 100%;">
@@ -5380,7 +5380,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-split">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Executive Churn & Risk Summary</span>
                     </div>
                     <div class="slideSplitBody" style="display: flex; gap: 24px; margin: 14px 0; align-items: center;">
@@ -5422,7 +5422,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-clv-quadrants">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>CLV 4-Quadrant Retention Architecture</span>
                     </div>
                     <div style="display: flex; gap: 20px; margin: 10px 0; align-items: stretch; width: 100%;">
@@ -5509,7 +5509,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-friction-telemetry">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Operational Friction & Telemetry Audit</span>
                     </div>
                     <div style="display: flex; gap: 20px; margin: 10px 0; align-items: stretch; width: 100%;">
@@ -5578,7 +5578,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-recovery-scenarios">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Financial ARR Preservation & ROI Scenarios</span>
                     </div>
                     <div style="display: flex; gap: 20px; margin: 10px 0; align-items: stretch; width: 100%;">
@@ -5651,7 +5651,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-grid">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Priority Risk Segments & Vulnerabilities</span>
                     </div>
                     <div style="display: flex; gap: 16px; align-items: center; margin: 8px 0;">
@@ -5690,7 +5690,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-playbook">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Prescriptive Solutions & Action Matrix</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin: 8px 0 6px;">
@@ -5722,7 +5722,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-workflow">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Interactive Customer Journey Workflow</span>
                     </div>
                     <h2 contenteditable="true" data-slide-index="${idx}" data-field="title" style="margin: 8px 0 4px; font-size: 1.3rem;">${slide.title}</h2>
@@ -5755,13 +5755,13 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-quote" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; text-align: center; padding: 10px;">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Executive Leadership Vision & Summary</span>
                     </div>
                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 10px 30px;">
                         <div style="font-size: 3.5rem; color: var(--accent); opacity: 0.35; font-family: Georgia, serif; line-height: 0.8; margin-bottom: 6px;">“</div>
                         <blockquote contenteditable="true" data-slide-index="${idx}" data-field="quote" style="font-size: 1.2rem; font-style: italic; color: var(--text); font-family: var(--font-heading); margin: 0 0 14px; line-height: 1.4; max-width: 600px;">${slide.quote || slide.title || 'Excellence in customer retention is achieved through continuous innovation and disciplined execution.'}</blockquote>
-                        <div class="attribution" contenteditable="true" data-slide-index="${idx}" data-field="attribution" style="font-size: 0.82rem; color: var(--accent); font-weight: 700; background: rgba(99, 102, 241, 0.1); padding: 4px 16px; border-radius: 20px; border: 1px solid var(--border); display: inline-block;">— ${slide.attribution || 'Qiplo Executive Intelligence'}</div>
+                        <div class="attribution" contenteditable="true" data-slide-index="${idx}" data-field="attribution" style="font-size: 0.82rem; color: var(--accent); font-weight: 700; background: rgba(99, 102, 241, 0.1); padding: 4px 16px; border-radius: 20px; border: 1px solid var(--border); display: inline-block;">— ${slide.attribution || 'Biso Executive Intelligence'}</div>
                     </div>
                     <div class="slideFooter">
                         <span>Executive Leadership Vision</span>
@@ -5780,7 +5780,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-stepped-growth">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Annual Retention & Growth Trajectory</span>
                     </div>
                     <div style="display: flex; gap: 20px; margin: 12px 0; align-items: stretch; width: 100%; flex: 1;">
@@ -5842,7 +5842,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-what-makes-different">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Competitive Differentiation & Moat</span>
                     </div>
                     <div style="display: flex; gap: 24px; margin: 12px 0; align-items: stretch; width: 100%; flex: 1;">
@@ -5889,7 +5889,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-kpi-split-cards">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Executive Telemetry Benchmarks</span>
                     </div>
                     <div style="display: flex; gap: 24px; margin: 12px 0; align-items: stretch; width: 100%; flex: 1;">
@@ -5937,7 +5937,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-capsule-roadmap">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Connected Operational Roadmap</span>
                     </div>
                     <div style="display: flex; flex-direction: column; justify-content: center; margin: 12px 0; width: 100%; flex: 1;">
@@ -5969,7 +5969,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-radial-hub">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Autonomous Decision Constellation</span>
                     </div>
                     <div style="display: flex; gap: 24px; margin: 10px 0; align-items: stretch; width: 100%; flex: 1;">
@@ -6006,7 +6006,7 @@ function renderSlides(slides) {
                             <!-- Central Core Hub Node -->
                             <div class="radialConstellationNode" style="width: 72px; height: 72px; z-index: 2;">
                                 <div style="font-size: 0.65rem; font-weight: 900; color: var(--pres-accent-2, #FBBF24); letter-spacing: 0.05em;">CORE</div>
-                                <div style="font-size: 0.72rem; font-weight: 800; color: var(--pres-text, var(--text));">QIPLO</div>
+                                <div style="font-size: 0.72rem; font-weight: 800; color: var(--pres-text, var(--text));">BISO</div>
                             </div>
 
                             <!-- 4 Orbit Satellites -->
@@ -6040,7 +6040,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-catalog-matrix">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Product & Portfolio Catalog Matrix</span>
                     </div>
                     <div style="display: flex; flex-direction: column; justify-content: center; margin: 12px 0; width: 100%; flex: 1;">
@@ -6081,7 +6081,7 @@ function renderSlides(slides) {
                         <circle cx="300" cy="200" r="260" stroke="var(--pres-accent, #00F5FF)" stroke-width="1.5"/>
                     </svg>
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Executive Strategic Mandate</span>
                     </div>
                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 20px; z-index: 2;">
@@ -6096,11 +6096,11 @@ function renderSlides(slides) {
             `;
         } else if (slide.layout === 'quote_tab' || slide.layout === 'highlight_quote') {
             const quote = slide.quote || 'Turn customer retention into your strongest, most predictable growth and valuation engine.';
-            const attribution = slide.attribution || 'Qiplo Autonomous Decision Studio';
+            const attribution = slide.attribution || 'Biso Autonomous Decision Studio';
             contentHtml = `
                 <div class="slideContent layout-quote-tab">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Executive Leadership Vision</span>
                     </div>
                     <div style="display: flex; align-items: center; justify-content: center; flex: 1; margin: 12px 0;">
@@ -6124,13 +6124,13 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-closing" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; text-align: center;">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Summary & Execution Briefing</span>
                     </div>
                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 12px; padding: 10px;">
                         <h1 contenteditable="true" data-slide-index="${idx}" data-field="title" style="font-size: 2.1rem; margin: 0; background: linear-gradient(135deg, var(--accent), #FF007F); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">${slide.title || 'Summary & Next Steps'}</h1>
                         <p contenteditable="true" data-slide-index="${idx}" data-field="subtitle" style="font-size: 0.95rem; color: var(--muted); margin: 0; max-width: 520px;">${slide.subtitle || 'Initiate proactive churn mitigation and account retention workflows today.'}</p>
-                        <div style="margin-top: 8px; font-size: 0.82rem; color: var(--text); font-weight: 600; background: var(--surface-2); padding: 8px 20px; border-radius: 20px; border: 1px solid var(--border);" contenteditable="true" data-slide-index="${idx}" data-field="contact">${slide.contact || 'Qiplo Business Decision Intelligence Platform'}</div>
+                        <div style="margin-top: 8px; font-size: 0.82rem; color: var(--text); font-weight: 600; background: var(--surface-2); padding: 8px 20px; border-radius: 20px; border: 1px solid var(--border);" contenteditable="true" data-slide-index="${idx}" data-field="contact">${slide.contact || 'Biso Business Decision Intelligence Platform'}</div>
                     </div>
                     <div class="slideFooter">
                         <span>Executive Summary & Next Steps</span>
@@ -6143,7 +6143,7 @@ function renderSlides(slides) {
             contentHtml = `
                 <div class="slideContent layout-split">
                     <div class="slideHeader">
-                        <div class="presMiniLogo">Qiplo</div>
+                        <div class="presMiniLogo">Biso</div>
                         <span>Executive Briefing</span>
                     </div>
                     <div style="display: flex; flex-direction: column; justify-content: center; flex: 1; text-align: left; padding: 10px 0;">
