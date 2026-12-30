@@ -13439,3 +13439,74 @@ body.light-theme #mobileMenuDropdown .lang-grid-card {
     background: #F8FAFC !important;
     color: #0F172A !important;
 }
+
+
+/* ==============================================================================
+   60FPS SCROLL & RENDERING PERFORMANCE OPTIMIZATIONS
+   Eliminates backdrop-filter GPU stalls and reduces layout/paint cost
+   ============================================================================== */
+.sourcesPane,
+.notesPane,
+.card,
+.saasMetricCard,
+.saasFunnelCard,
+.saasSparkCard,
+.saasRetentionCard,
+.telemetryCard,
+.modelPerformanceCard,
+.confusionMatrixCard,
+.chartBlock,
+.signalsBlock,
+.executiveWorkflowHub,
+.executiveWorkflowBanner,
+.gammaStudioTopBar,
+.gammaPromptHero,
+.gammaThemeStrip,
+.gammaFilmstripRail,
+.gammaMainStage,
+.gammaCardInspector,
+.slideEditorPanel,
+.floatingCopilotWindow,
+#mobileMenuDropdown.header-more-dropdown,
+.dropdown-menu,
+.topbar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    contain: layout style;
+}
+
+/* Crisp opaque surfaces so disabling blur looks just as sharp & premium */
+.topbar {
+    background: var(--surface) !important;
+}
+
+/* Snappier micro-interactions without sluggish transitions */
+button,
+a,
+.tab,
+.chip,
+.dropdown-item,
+.sourceItem {
+    transition-duration: 0.14s !important;
+}
+
+/* Disable heavy continuous infinite box-shadow/blur animations that stall scroll */
+.live-pulse-dot,
+.copilotLauncherPulse,
+.heroWaveCanvas {
+    animation: none !important;
+}
+
+/* Hardware-accelerated smooth scrolling & prevent scroll chaining jitter */
+html {
+    scroll-behavior: auto;
+}
+
+.mainContent,
+.sourcesPane,
+.notesPane,
+#mobileMenuDropdown.header-more-dropdown,
+.chatMessages {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
