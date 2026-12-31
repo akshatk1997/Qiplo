@@ -5096,7 +5096,7 @@ async function generatePresentationDeck(shuffle = false) {
             viewport.innerHTML = '';
             viewport.classList.add('hidden');
         }
-        ['prevSlideBtn', 'nextSlideBtn', 'fullscreenPresBtn', 'downloadPresBtn', 'downloadPresPptxBtn', 'printPresBtn', 'presVisualThemeControls', 'slideSorterTimeline', 'gammaCardInspector', 'slideEditorPanel'].forEach(id => {
+        ['prevSlideBtn', 'nextSlideBtn', 'fullscreenPresBtn', 'downloadPresBtn', 'downloadPresPptxBtn', 'printPresBtn', 'presVisualThemeControls', 'slideSorterTimeline', 'gammaCardInspector', 'gammaAiEditBar', 'slideEditorPanel'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.classList.add('hidden');
         });
@@ -9457,3 +9457,200 @@ function initOverviewInteractiveCharts(total, highRisk, retentionRate) {
         });
     });
 }
+
+
+/* ==============================================================================
+   GAMMA-STYLE 2-STEP OUTLINE BUILDER & CONVERSATIONAL AI EDIT BAR
+   ============================================================================== */
+window._gammaOutlineItems = [];
+
+window.openGammaOutlineBuilder = function() {
+    const status = document.getElementById('deckStatus');
+    const builder = document.getElementById('gammaOutlineBuilder');
+    if (!builder) return;
+
+    // Enforce dataset requirement just like deck generation
+    if (!predictionData || predictionData.length === 0) {
+        if (status) status.textContent = 'No dataset provided. Please upload a dataset first to build a presentation outline.';
+        builder.classList.add('hidden');
+        return;
+    }
+
+    const promptText = (document.getElementById('presCustomPrompt')?.value || '').trim();
+    const count = parseInt(document.getElementById('presSlideCount')?.value || '5', 10) || 5;
+    const topic = promptText || 'Executive Retention & ARR Strategy';
+
+    const defaultTemplates = [
+        { title: topic, layout: 'title' },
+        { title: 'Key Performance Scorecard & Live Benchmarks', layout: 'kpi_split_cards' },
+        { title: 'What Makes This Strategy Different', layout: 'what_makes_different' },
+        { title: 'Year-over-Year ARR Growth Trajectory', layout: 'stepped_growth' },
+        { title: 'Connected Operational Roadmap', layout: 'capsule_roadmap' },
+        { title: 'CLV & Churn Risk 4-Quadrant Matrix', layout: 'clv_quadrants' },
+        { title: 'Behavioral Friction & Support Telemetry', layout: 'friction_telemetry' },
+        { title: 'ARR Preservation & ROI Scenarios', layout: 'recovery_scenarios' },
+        { title: 'Prescriptive Action Playbook', layout: 'prescriptive_playbook' },
+        { title: 'Executive Perspective & Takeaway', layout: 'quote_tab' },
+        { title: 'Portfolio Specification Matrix', layout: 'catalog_matrix' },
+        { title: 'Summary & Next Steps', layout: 'closing' }
+    ];
+
+    window._gammaOutlineItems = defaultTemplates.slice(0, Math.max(3, Math.min(12, count))).map(it => ({ ...it }));
+    renderGammaOutlineList();
+    builder.classList.remove('hidden');
+    if (status) status.textContent = 'Outline ready — customize cards below, then click "Generate Deck from Outline".';
+    if (window.lucide) try { window.lucide.createIcons(); } catch (e) {}
+};
+
+window.closeGammaOutlineBuilder = function() {
+    const builder = document.getElementById('gammaOutlineBuilder');
+    if (builder) builder.classList.add('hidden');
+};
+
+window.renderGammaOutlineList = function() {
+    const listEl = document.getElementById('gammaOutlineList');
+    if (!listEl) return;
+    listEl.innerHTML = window._gammaOutlineItems.map((item, idx) => `
+        <div class="gammaOutlineRow">
+            <span class="gammaOutlineNum">${idx + 1}</span>
+            <input type="text" class="gammaOutlineInput" value="${String(item.title || '').replace(/"/g, '&quot;')}" oninput="window._gammaOutlineItems[${idx}].title = this.value" />
+            <select class="gammaOutlineLayout" onchange="window._gammaOutlineItems[${idx}].layout = this.value">
+                <option value="title" ${item.layout === 'title' ? 'selected' : ''}>Hero Title</option>
+                <option value="kpi_split_cards" ${item.layout === 'kpi_split_cards' ? 'selected' : ''}>KPI Cards</option>
+                <option value="what_makes_different" ${item.layout === 'what_makes_different' ? 'selected' : ''}>Numbered Pills</option>
+                <option value="stepped_growth" ${item.layout === 'stepped_growth' ? 'selected' : ''}>Growth Bars</option>
+                <option value="capsule_roadmap" ${item.layout === 'capsule_roadmap' ? 'selected' : ''}>Roadmap</option>
+                <option value="radial_hub" ${item.layout === 'radial_hub' ? 'selected' : ''}>Radial Hub</option>
+                <option value="catalog_matrix" ${item.layout === 'catalog_matrix' ? 'selected' : ''}>Catalog Matrix</option>
+                <option value="statement_ripple" ${item.layout === 'statement_ripple' ? 'selected' : ''}>Statement</option>
+                <option value="quote_tab" ${item.layout === 'quote_tab' ? 'selected' : ''}>Quote</option>
+                <option value="clv_quadrants" ${item.layout === 'clv_quadrants' ? 'selected' : ''}>CLV Matrix</option>
+                <option value="prescriptive_playbook" ${item.layout === 'prescriptive_playbook' ? 'selected' : ''}>Playbook</option>
+                <option value="closing" ${item.layout === 'closing' ? 'selected' : ''}>Closing</option>
+            </select>
+            <button type="button" class="ghostBtn gammaOutlineIconBtn" onclick="moveGammaOutlineCard(${idx}, -1)" title="Move up">&uarr;</button>
+            <button type="button" class="ghostBtn gammaOutlineIconBtn" onclick="moveGammaOutlineCard(${idx}, 1)" title="Move down">&darr;</button>
+            <button type="button" class="ghostBtn gammaOutlineIconBtn" onclick="removeGammaOutlineCard(${idx})" title="Remove card">&times;</button>
+        </div>
+    `).join('');
+};
+
+window.addGammaOutlineCard = function() {
+    window._gammaOutlineItems.push({ title: 'New Strategic Insight Card', layout: 'what_makes_different' });
+    renderGammaOutlineList();
+};
+
+window.moveGammaOutlineCard = function(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= window._gammaOutlineItems.length) return;
+    const temp = window._gammaOutlineItems[idx];
+    window._gammaOutlineItems[idx] = window._gammaOutlineItems[target];
+    window._gammaOutlineItems[target] = temp;
+    renderGammaOutlineList();
+};
+
+window.removeGammaOutlineCard = function(idx) {
+    if (window._gammaOutlineItems.length <= 1) return;
+    window._gammaOutlineItems.splice(idx, 1);
+    renderGammaOutlineList();
+};
+
+window.generateDeckFromGammaOutline = async function() {
+    if (!predictionData || predictionData.length === 0) {
+        openGammaOutlineBuilder();
+        return;
+    }
+    const items = window._gammaOutlineItems || [];
+    if (!items.length) return;
+
+    const density = document.getElementById('gammaOutlineDensity')?.value || 'medium';
+    const totalCust = predictionData.length;
+    const highRiskCnt = predictionData.filter(r => (parseFloat(r.predicted_probability) || 0) >= 0.5).length;
+    const retRate = Math.max(0, Math.round(((totalCust - highRiskCnt) / totalCust) * 100));
+
+    const baseBullets = density === 'brief'
+        ? [`${totalCust} live accounts evaluated.`, `${retRate}% portfolio retention health.`]
+        : density === 'detailed'
+        ? [
+            `Evaluated ${totalCust} active accounts from the live uploaded dataset.`,
+            `${highRiskCnt} accounts flagged as high-risk requiring proactive SLA outreach.`,
+            `Baseline portfolio retention rate stands at ${retRate}%, directly tied to live contract telemetry.`,
+            `Automated playbook triggers protect recurring revenue with zero manual lag.`
+          ]
+        : [
+            `Evaluated ${totalCust} active accounts with ${retRate}% baseline retention.`,
+            `${highRiskCnt} high-risk accounts prioritized for immediate retention action.`,
+            `All figures computed deterministically from your uploaded dataset.`
+          ];
+
+    presentationSlides = items.map((it) => ({
+        title: it.title || 'Strategic Insight',
+        subtitle: `Biso Intelligence • ${totalCust} Active Accounts`,
+        layout: it.layout || 'what_makes_different',
+        bullets: [...baseBullets],
+        badge_pct: `${retRate}%`
+    }));
+
+    currentSlideIndex = 0;
+    closeGammaOutlineBuilder();
+    renderSlides(presentationSlides);
+    updateSlideView();
+
+    ['slideViewport', 'prevSlideBtn', 'nextSlideBtn', 'fullscreenPresBtn', 'printPresBtn', 'downloadPresBtn', 'downloadPresPptxBtn', 'presVisualThemeControls', 'slideSorterTimeline', 'gammaCardInspector', 'gammaAiEditBar', 'slideEditorPanel'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+    });
+
+    const status = document.getElementById('deckStatus');
+    if (status) status.textContent = `Generated ${presentationSlides.length}-card presentation from your custom outline (${density} density).`;
+    if (window.lucide) try { window.lucide.createIcons(); } catch (e) {}
+};
+
+window.applyGammaAiEdit = function(quickCmd) {
+    const input = document.getElementById('gammaAiEditInput');
+    const cmd = String(quickCmd || (input ? input.value : '')).trim().toLowerCase();
+    if (!cmd || !presentationSlides || !presentationSlides.length) return;
+    const slide = presentationSlides[currentSlideIndex];
+    if (!slide) return;
+
+    if (cmd.includes('shorten') || cmd.includes('concise') || cmd.includes('brief')) {
+        if (Array.isArray(slide.bullets) && slide.bullets.length > 2) {
+            slide.bullets = slide.bullets.slice(0, 2);
+        }
+        if (slide.title && slide.title.length > 52) {
+            slide.title = slide.title.slice(0, 49) + '...';
+        }
+    } else if (cmd.includes('kpi') || cmd.includes('metric')) {
+        slide.layout = 'kpi_split_cards';
+    } else if (cmd.includes('roadmap') || cmd.includes('timeline')) {
+        slide.layout = 'capsule_roadmap';
+    } else if (cmd.includes('quote')) {
+        slide.layout = 'quote_tab';
+        slide.quote = slide.quote || slide.title || 'Turn customer retention into your strongest growth engine.';
+        slide.attribution = 'Biso Executive Intelligence';
+    } else if (cmd.includes('playbook') || cmd.includes('action')) {
+        slide.layout = 'prescriptive_playbook';
+    } else if (cmd.includes('growth') || cmd.includes('bar') || cmd.includes('stair')) {
+        slide.layout = 'stepped_growth';
+    } else if (cmd.includes('matrix') || cmd.includes('quadrant')) {
+        slide.layout = 'clv_quadrants';
+    } else if (cmd.includes('luxury') && typeof applyVisualTheme === 'function') {
+        applyVisualTheme('artisan_luxury');
+    } else if (cmd.includes('agency') && typeof applyVisualTheme === 'function') {
+        applyVisualTheme('creative_agency');
+    } else if (cmd.includes('minimal') && typeof applyVisualTheme === 'function') {
+        applyVisualTheme('minimal_mytemp');
+    } else if ((cmd.includes('glass') || cmd.includes('dark')) && typeof applyVisualTheme === 'function') {
+        applyVisualTheme('radial_glass');
+    } else if (cmd.includes('saas') && typeof applyVisualTheme === 'function') {
+        applyVisualTheme('tech_weskout');
+    } else {
+        slide.subtitle = `Refined via AI: ${quickCmd || (input ? input.value.trim() : '')}`;
+    }
+
+    if (input && !quickCmd) input.value = '';
+    renderSlides(presentationSlides);
+    updateSlideView();
+    const status = document.getElementById('deckStatus');
+    if (status) status.textContent = `Applied AI edit ("${cmd}") to Card ${currentSlideIndex + 1}.`;
+};

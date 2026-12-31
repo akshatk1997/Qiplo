@@ -13510,3 +13510,163 @@ html {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
 }
+
+
+/* ==============================================================================
+   GAMMA OUTLINE BUILDER & AI EDIT BAR STYLES (LIGHTWEIGHT / 60FPS)
+   ============================================================================== */
+.gammaOutlineBtn {
+    padding: 11px 16px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.gammaOutlineBuilder {
+    background: var(--surface);
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    contain: layout style;
+}
+
+.gammaOutlineHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.gammaOutlineTitle {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.gammaOutlineSub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.gammaOutlineList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gammaOutlineRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+.gammaOutlineNum {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: rgba(99, 102, 241, 0.16);
+    color: var(--accent);
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gammaOutlineInput {
+    flex: 1;
+    min-width: 140px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    outline: none;
+}
+
+.gammaOutlineLayout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.gammaOutlineIconBtn {
+    padding: 4px 8px !important;
+    font-size: 0.8rem !important;
+    min-width: 28px;
+}
+
+.gammaOutlineFoot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.gammaAiEditBar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    contain: layout style;
+}
+
+.gammaAiEditInputWrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gammaAiEditInputWrap input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.83rem;
+    outline: none;
+}
+
+.gammaAiQuickChips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.gammaAiQuickChips .chip {
+    padding: 3px 9px !important;
+    font-size: 0.72rem !important;
+}
+
+@media (max-width: 768px) {
+    .gammaOutlineRow {
+        flex-wrap: wrap;
+    }
+    .gammaOutlineInput {
+        min-width: 70%;
+    }
+}

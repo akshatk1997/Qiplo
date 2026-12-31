@@ -2429,6 +2429,7 @@
                                 <i data-lucide="wand-2" class="lucide-icon gammaPromptIcon"></i>
                                 <input id="presCustomPrompt" type="text" placeholder="Describe the presentation you want to create (e.g., Next-Gen Creative Agency growth deck, CFO ARR risk briefing)..." />
                             </div>
+                            <button id="previewOutlineBtn" class="ghostBtn gammaOutlineBtn" type="button" onclick="openGammaOutlineBuilder()" title="Generate an editable card-by-card outline before building the deck"><i data-lucide="list-tree" class="lucide-icon"></i> Preview Outline</button>
                             <button id="generatePresBtn" class="primaryBtn gammaGenerateBtn"><i data-lucide="sparkles" class="lucide-icon"></i> Generate AI Deck</button>
                             <button id="surprisePresBtn" class="ghostBtn gammaSurpriseBtn" type="button" title="Generate a deck with randomized theme and layout variety"><i data-lucide="shuffle" class="lucide-icon"></i> Surprise Me</button>
                         </div>
@@ -2531,6 +2532,30 @@
                         </div>
                     </div>
 
+                    <!-- Gamma 2-Step Editable Outline Builder -->
+                    <div id="gammaOutlineBuilder" class="gammaOutlineBuilder hidden">
+                        <div class="gammaOutlineHead">
+                            <div>
+                                <div class="gammaOutlineTitle"><i data-lucide="list-tree" class="lucide-icon" style="width: 15px; height: 15px; color: var(--accent);"></i> Editable Card Outline</div>
+                                <div class="gammaOutlineSub">Reorder, edit, add, or remove cards before generating your final styled deck — just like Gamma.</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <label for="gammaOutlineDensity" style="font-size: 0.74rem; font-weight: 700; color: var(--muted);">Text Density:</label>
+                                <select id="gammaOutlineDensity" style="background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;">
+                                    <option value="brief">Brief</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="detailed">Detailed</option>
+                                </select>
+                                <button type="button" class="ghostBtn" onclick="closeGammaOutlineBuilder()" style="padding: 5px 10px; font-size: 0.76rem;">Cancel</button>
+                            </div>
+                        </div>
+                        <div id="gammaOutlineList" class="gammaOutlineList"></div>
+                        <div class="gammaOutlineFoot">
+                            <button type="button" class="ghostBtn" onclick="addGammaOutlineCard()" style="padding: 7px 14px; font-size: 0.8rem; border: 1px dashed var(--border);"><i data-lucide="plus" class="lucide-icon" style="width: 13px; height: 13px;"></i> Add Card</button>
+                            <button type="button" class="primaryBtn" onclick="generateDeckFromGammaOutline()" style="padding: 8px 18px; font-size: 0.84rem; background: linear-gradient(135deg, #6366f1, #8b5cf6);"><i data-lucide="sparkles" class="lucide-icon" style="width: 14px; height: 14px;"></i> Generate Deck from Outline &rarr;</button>
+                        </div>
+                    </div>
+
                     <!-- Interactive Visual Theme & Typography Controller Swatches -->
                     <div id="presVisualThemeControls" class="presVisualThemeControls gammaThemeStrip hidden">
                         <div class="gammaThemeSwatchesGroup">
@@ -2562,6 +2587,23 @@
 
                         <!-- Center 16:9 Presentation Stage -->
                         <div class="gammaMainStage">
+                            <!-- Gamma Conversational AI Edit Bar -->
+                            <div id="gammaAiEditBar" class="gammaAiEditBar hidden">
+                                <div class="gammaAiEditInputWrap">
+                                    <i data-lucide="sparkles" class="lucide-icon" style="width: 14px; height: 14px; color: var(--accent); flex-shrink: 0;"></i>
+                                    <input id="gammaAiEditInput" type="text" placeholder="Edit with AI (e.g., Make concise, convert to KPI cards, switch to luxury theme)..." onkeydown="if(event.key==='Enter'){event.preventDefault();applyGammaAiEdit();}" />
+                                    <button type="button" class="primaryBtn" onclick="applyGammaAiEdit()" style="padding: 5px 12px; font-size: 0.76rem; border-radius: 8px;">Apply</button>
+                                </div>
+                                <div class="gammaAiQuickChips">
+                                    <button type="button" class="chip" onclick="applyGammaAiEdit('shorten')">Shorten</button>
+                                    <button type="button" class="chip" onclick="applyGammaAiEdit('kpi cards')">&rarr; KPI Cards</button>
+                                    <button type="button" class="chip" onclick="applyGammaAiEdit('roadmap')">&rarr; Roadmap</button>
+                                    <button type="button" class="chip" onclick="applyGammaAiEdit('quote')">&rarr; Quote</button>
+                                    <button type="button" class="chip" onclick="applyGammaAiEdit('playbook')">&rarr; Playbook</button>
+                                    <button type="button" class="chip" onclick="applyGammaAiEdit('growth')">&rarr; Growth Bars</button>
+                                </div>
+                            </div>
+
                             <!-- Floating Card Inspector & Actions Toolbar -->
                             <div id="gammaCardInspector" class="gammaCardInspector hidden">
                                 <div style="display: flex; align-items: center; gap: 6px;">
